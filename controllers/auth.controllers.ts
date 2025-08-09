@@ -1,4 +1,4 @@
-import {NextFunction, Request, Response } from 'express';
+import { CookieOptions, NextFunction, Request, Response } from 'express';
 import { AuthService } from '../services/auth.service';
 import { HttpResponse } from '../helpers/HttpResponse';
 import { SignInResponse, SignInType, SignUpType } from '../types/auth.type';

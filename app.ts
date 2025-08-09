@@ -44,6 +44,13 @@ app.use(errorMiddleware);
 app.get('/', (_req: Request, res: Response): void => {
     res.send('Backend: Fullstack Group Project\n');
 });
+app.get('/health', (_req: Request, res: Response): void => {
+    res.status(200).json({
+        status: 'OK',
+        message: 'Server is healthy',
+        timestamp: new Date().toISOString(),
+    });
+});
 
 /**
  * Server initialization

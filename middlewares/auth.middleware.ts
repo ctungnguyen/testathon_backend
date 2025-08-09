@@ -23,13 +23,7 @@ export const authenticationToken = async (
     response: Response,
     nextFunction: NextFunction,
 ) => {
-    // let token: string | undefined = request.cookies?.jwt; // Lấy token từ cookie 'jwt'
-    let token: string | undefined = "";
-    if(!token) {
-        token = request.headers.authorization?.startsWith('Bearer ')
-          ? request.headers.authorization.split(' ')[1]
-          : undefined;
-    }
+    const token: string | undefined = request.cookies?.jwt; // Lấy token từ cookie 'jwt'
     console.log('Token:', token);
     if (!token) {
         return nextFunction(
