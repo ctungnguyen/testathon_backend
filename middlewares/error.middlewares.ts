@@ -81,9 +81,9 @@ export function errorMiddleware(err: any, req: Request, res: Response, _next: Ne
     };
 
     // Include stack trace in development
-    if (!isProduction) {
-        response.stack = err.stack;
-    }
+    // if (!isProduction) {
+    //     response.stack = err.stack;
+    // }
 
     // Send response
     res.status(statusCode).json(response);
